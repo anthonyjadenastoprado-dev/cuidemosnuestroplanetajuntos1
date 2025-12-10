@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidemos Nuestro Planeta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #e0f7fa;
+      color: #004d40;
+    }
+
+    header {
+      background-color: #00796b;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #004d40;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 1rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #00796b;
+    }
+
+    section {
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    section h2 {
+      color: #00796b;
+      text-align: center;
+    }
+
+    ul {
+      list-style-type: square;
+      padding-left: 2rem;
+    }
+
+    button {
+      display: block;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    footer {
+      background-color: #00796b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    .tip {
+      background-color: #b2dfdb;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-left: 5px solid #00796b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Cuidemos Nuestro Planeta 🌎</h1>
+    <p>Acciones simples para reducir nuestra huella de carbono</p>
+  </header>
+
+  <nav>
+    <a href="#tips">Consejos</a>
+    <a href="#actions">Acciones</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <section id="tips">
+    <h2>Consejos para reducir tu huella de carbono</h2>
+    <div class="tip">🚲 Usa transporte sostenible: camina, usa bicicleta o transporte público.</div>
+    <div class="tip">💡 Ahorra energía: apaga luces y electrodomésticos cuando no los uses.</div>
+    <div class="tip">🥗 Come responsable: reduce el consumo de carne y el desperdicio de alimentos.</div>
+    <div class="tip">🌳 Planta árboles y cuida áreas verdes.</div>
+    <div class="tip">♻️ Recicla y reutiliza tus materiales siempre que sea posible.</div>
+  </section>
+
+  <section id="actions">
+    <h2>Acciones que puedes tomar hoy</h2>
+    <ul>
+      <li>Instalar bombillas LED en casa.</li>
+      <li>Reducir el uso de plástico.</li>
+      <li>Comprar productos locales y de temporada.</li>
+      <li>Usar botellas y bolsas reutilizables.</li>
+      <li>Participar en campañas de limpieza y reforestación.</li>
+    </ul>
+  </section>
+
+  <section id="quiz">
+    <h2>Mini quiz: ¿Qué tanto cuidas tu planeta?</h2>
+    <p>Responde con "sí" o "no":</p>
+
+    <label>¿Apagas las luces al salir de una habitación?</label>
+    <input type="text" id="q1" placeholder="sí o no"><br><br>
+
+    <label>¿Usas transporte público o bicicleta?</label>
+    <input type="text" id="q2" placeholder="sí o no"><br><br>
+
+    <label>¿Reciclas tus desechos?</label>
+    <input type="text" id="q3" placeholder="sí o no"><br><br>
+
+    <button onclick="checkQuiz()">Ver resultados</button>
+
+    <p id="quizResult"></p>
+  </section>
+
+  <footer>
+    <p>🌿 Juntos podemos hacer la diferencia. ¡Actúa hoy por un planeta más verde! 🌿</p>
+  </footer>
+
+  <script>
+    function checkQuiz() {
+      let score = 0;
+      const answers = ["sí", "sí", "sí"];
+      const userAnswers = [
+        document.getElementById("q1").value.toLowerCase(),
+        document.getElementById("q2").value.toLowerCase(),
+        document.getElementById("q3").value.toLowerCase()
+      ];
+
+      userAnswers.forEach((answer, index) => {
+        if (answer === answers[index]) score++;
+      });
+
+      let message = "";
+      if (score === 3) {
+        message = "🌟 ¡Excelente! Estás cuidando muy bien el planeta. Sigue así. 🌟";
+      } else if (score === 2) {
+        message = "👍 ¡Vas por buen camino! Solo falta mejorar un poco más.";
+      } else if (score === 1) {
+        message = "🙂 Tienes buenas intenciones, pero puedes hacer más por el planeta.";
+      } else {
+        message = "🌱 Es un buen momento para empezar a cuidar más el planeta. ¡Tú puedes!";
+      }
+
+      document.getElementById("quizResult").textContent = message;
+    }
+  </script>
+
+</body>
+</html><!-- Write code below 💖 -->
